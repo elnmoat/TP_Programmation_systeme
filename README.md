@@ -23,7 +23,7 @@ Le programme affiche le message d'accueil et un prompt, lit ce que tape l'utilis
 - `read(STDIN_FILENO, buf, BUFSIZE - 1)` lit la ligne tapée et renvoie le nombre d'octets lus (`0` = Ctrl+D). On garde une case pour le `\0`.
 - Le `\n` final est remplacé par `\0` pour obtenir une chaîne C.
 
-<img width="683" height="110" alt="Exécution de la Q1" src="https://github.com/user-attachments/assets/834bb433-e720-49ed-be84-d9dffb55dea7" />
+<img width="742" height="287" alt="Capture d&#39;écran 2026-12-07 113429" src="https://github.com/user-attachments/assets/d2abbeb2-fcec-4bf6-8491-8e553779c6a4" />
 
 ---
 
