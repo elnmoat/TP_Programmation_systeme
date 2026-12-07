@@ -20,3 +20,4 @@ int main(void){
 }
 
 // Taper gcc -Wall -Wextra enseash.c -o enseash && ./enseash pour compiler et exécuter le code
+//ok
