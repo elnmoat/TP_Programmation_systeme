@@ -39,7 +39,8 @@ Boucle *read – eval – print* : le shell lit une commande sans argument, l'ex
 
 **Pourquoi un `fork` ?** `execlp` remplace le processus qui l'appelle. Sans `fork`, le shell serait remplacé par la commande et disparaîtrait après la première exécution.
 
-<img width="687" height="262" alt="Exécution de la Q2 : date, fortune et commande inconnue" src="https://github.com/user-attachments/assets/f9217d20-5c3a-4fbd-87f8-2a0e88d70829" />
+<img width="937" height="327" alt="image" src="https://github.com/user-attachments/assets/5d6338ba-5de8-4326-89ee-2d892e4caada" />
+
 
 ---
 
