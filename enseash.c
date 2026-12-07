@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include <string.h>
 
-#define PROMPT "Bienvenue dans le Shell ENSEA.\n Pour quitter, tapez 'exit'.\n> "
+#define PROMPT "$ ./enseash\nBienvenue dans le Shell ENSEA.\n Pour quitter, tapez 'exit'.\n> "
 #define BUFSIZE 128
 
 int main(void){
@@ -20,4 +20,3 @@ int main(void){
 }
 
 // Taper gcc -Wall -Wextra enseash.c -o enseash && ./enseash pour compiler et exécuter le code
-//ok
