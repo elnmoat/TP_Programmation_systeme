@@ -61,3 +61,18 @@ Le shell se termine proprement avec la commande `exit` ou avec Ctrl+D, et affich
 - Les deux cas sortent de la boucle avec `break` et passent par le même `write` qui affiche `FINAL_PROMPT` (`"\nBye bye...\n"`).
 
 <img width="772" height="271" alt="Exécution de la Q3 : sortie avec exit et avec Ctrl+D" src="https://github.com/user-attachments/assets/0a1f1889-5624-4c50-9104-324b01107089" />
+
+---
+
+## Q4 – Code de retour ou signal de la commande (`enseashq4.c`)
+
+Après chaque commande, le shell indique comment le processus fils s'est terminé.
+
+- `wait(&status)` remplit `status` avec les informations de terminaison du fils.
+- `WIFEXITED(status)` est vrai si le fils s'est terminé normalement (`exit` ou `return`) ; `WEXITSTATUS(status)` donne alors son code de sortie (`0` = succès).
+- `WIFSIGNALED(status)` est vrai si le fils a été tué par un signal ; `WTERMSIG(status)` donne alors le numéro du signal (par exemple `9` pour `SIGKILL`).
+- Le message est construit avec `snprintf` (qui écrit dans un buffer au lieu d'afficher), puis affiché avec `write`, puisque `printf` est interdit.
+
+**Test du signal :** lancer `yes` dans le shell, puis dans un autre terminal `kill -9 $(pgrep -x yes)`. Le shell affiche alors le signal 9.
+
+<!-- capture de la Q4 ici -->
