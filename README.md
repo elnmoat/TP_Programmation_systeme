@@ -1,6 +1,7 @@
 # TP de synthèse – Ensea in the Shell
 
 **Binôme :** Calisto Moulin – Moatsembellh El Nemrawi
+
 **Majeure Informatique – 2ᵉ année – ENSEA**
 
 Réalisation d'un micro-shell, `enseash`, qui lance des commandes et affiche des informations sur leur exécution.
