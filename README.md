@@ -30,6 +30,14 @@ Le programme affiche le message d'accueil et un prompt, lit ce que tape l'utilis
 
 ## Q2 – Exécution d'une commande simple (`enseashq2.c`)
 
+## Prérequis
+
+Les tests utilisent la commande `fortune` (affichage d'une citation aléatoire), qui n'est pas installée par défaut. Sur Ubuntu/Debian :
+
+```bash
+sudo apt install fortune
+```
+
 Boucle *read – eval – print* : le shell lit une commande sans argument, l'exécute, puis réaffiche le prompt `enseash % `.
 
 1. `read` lit la commande. S'il renvoie `0` ou moins (Ctrl+D ou erreur), le shell se termine.
