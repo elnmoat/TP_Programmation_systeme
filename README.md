@@ -1,6 +1,7 @@
 # TP de synthèse – Ensea in the Shell
 
-**Binôme :** Calisto Moulin – Moatsembellh El Nemrawi**
+**Binôme :** Calisto Moulin – Moatsembellh El Nemrawi
+
 **Majeure Informatique – 2ᵉ année – ENSEA**
 
 ## Objectif
