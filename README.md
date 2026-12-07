@@ -54,6 +54,7 @@ Bienvenue dans le Shell ENSEA.
 
 enseash%
 ```
+<img width="683" height="110" alt="Capture d&#39;écran 2026-12-07 111216" src="https://github.com/user-attachments/assets/834bb433-e720-49ed-be84-d9dffb55dea7" />
 
 ---
 
@@ -92,3 +93,4 @@ enseash % foo
 Command not found
 enseash % exit
 ```
+<img width="687" height="262" alt="Capture d&#39;écran 2026-12-07 111419" src="https://github.com/user-attachments/assets/f9217d20-5c3a-4fbd-87f8-2a0e88d70829" />
