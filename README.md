@@ -40,3 +40,14 @@ Boucle *read – eval – print* : le shell lit une commande sans argument, l'ex
 **Pourquoi un `fork` ?** `execlp` remplace le processus qui l'appelle. Sans `fork`, le shell serait remplacé par la commande et disparaîtrait après la première exécution.
 
 <img width="687" height="262" alt="Exécution de la Q2 : date, fortune et commande inconnue" src="https://github.com/user-attachments/assets/f9217d20-5c3a-4fbd-87f8-2a0e88d70829" />
+
+---
+
+## Q3 – Sortie du shell avec `exit` ou Ctrl+D (`enseashq3.c`)
+
+Le shell se termine proprement avec la commande `exit` ou avec Ctrl+D, et affiche `Bye bye...`.
+
+- **Ctrl+D** : le terminal signale la fin de fichier, `read` renvoie `0` et on sort de la boucle.
+- **`exit`** : détecté avec `strncmp` **avant** le `fork`. Ce n'est pas un programme du `PATH` mais une commande interne au shell : si on la lançait dans un fils, elle ne terminerait que le fils, pas le shell.
+- Les deux cas sortent de la boucle avec `break` et passent par le même `write` qui affiche `FINAL_PROMPT` (`"\nBye bye...\n"`).
+
