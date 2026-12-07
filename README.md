@@ -11,6 +11,7 @@ Réalisation d'un micro-shell, `enseash`, qui lance des commandes et affiche des
 ```bash
 gcc -Wall -Wextra enseash.c -o enseash && ./enseash        # Q1
 gcc -Wall -Wextra enseashq2.c -o enseashq2 && ./enseashq2  # Q2
+gcc -Wall -Wextra enseashq3.c -o enseashq3 && ./enseashq3  # Q3
 ```
 
 ---
@@ -24,7 +25,7 @@ Le programme affiche le message d'accueil et un prompt, lit ce que tape l'utilis
 - Le `\n` final est remplacé par `\0` pour obtenir une chaîne C.
 
 <img width="742" height="287" alt="Capture d&#39;écran 2026-12-07 113429" src="https://github.com/user-attachments/assets/d2abbeb2-fcec-4bf6-8491-8e553779c6a4" />
-
+alt="Exécution de la Q1 : lecture et réaffichage, puis exit"
 ---
 
 ## Q2 – Exécution d'une commande simple (`enseashq2.c`)
