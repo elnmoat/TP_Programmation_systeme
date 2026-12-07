@@ -35,7 +35,7 @@ Boucle *read – eval – print* : le shell lit une commande sans argument, l'ex
 2. Si la commande est exactement `exit` (`strncmp` avec `strlen(EXIT_CMD) + 1` pour comparer aussi le `\0`), le shell se termine.
 3. Sinon, `fork()` crée un fils :
    - **fils** (`pid == 0`) : `execlp(buf, buf, NULL)` remplace son code par la commande, cherchée dans le `PATH`. Si `execlp` échoue, il affiche `Command not found` et fait `exit(EXIT_FAILURE)`, sinon deux shells tourneraient en parallèle ;
-   - **père** : `wait(&status)` attend la fin du fils avant de réafficher le prompt, ce qui évite aussi de laisser un zombie.
+   - **père** : `wait(&status)` attend la fin du fils avant de réafficher le prompt.
 
 **Pourquoi un `fork` ?** `execlp` remplace le processus qui l'appelle. Sans `fork`, le shell serait remplacé par la commande et disparaîtrait après la première exécution.
 
