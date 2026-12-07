@@ -24,8 +24,8 @@ Le programme affiche le message d'accueil et un prompt, lit ce que tape l'utilis
 - `read(STDIN_FILENO, buf, BUFSIZE - 1)` lit la ligne tapée et renvoie le nombre d'octets lus (`0` = Ctrl+D). On garde une case pour le `\0`.
 - Le `\n` final est remplacé par `\0` pour obtenir une chaîne C.
 
-<img width="742" height="287" alt="Capture d&#39;écran 2026-12-07 113429" src="https://github.com/user-attachments/assets/d2abbeb2-fcec-4bf6-8491-8e553779c6a4" />
-alt="Exécution de la Q1 : lecture et réaffichage, puis exit"
+<img width="742" height="287" alt="Exécution de la Q1 : lecture et réaffichage, puis exit" src="https://github.com/user-attachments/assets/d2abbeb2-fcec-4bf6-8491-8e553779c6a4" />
+
 ---
 
 ## Q2 – Exécution d'une commande simple (`enseashq2.c`)
@@ -40,8 +40,7 @@ Boucle *read – eval – print* : le shell lit une commande sans argument, l'ex
 
 **Pourquoi un `fork` ?** `execlp` remplace le processus qui l'appelle. Sans `fork`, le shell serait remplacé par la commande et disparaîtrait après la première exécution.
 
-<img width="937" height="327" alt="image" src="https://github.com/user-attachments/assets/5d6338ba-5de8-4326-89ee-2d892e4caada" />
-
+<img width="937" height="327" alt="Exécution de la Q2 : date, fortune et commande inconnue" src="https://github.com/user-attachments/assets/5d6338ba-5de8-4326-89ee-2d892e4caada" />
 
 ---
 
@@ -53,4 +52,4 @@ Le shell se termine proprement avec la commande `exit` ou avec Ctrl+D, et affich
 - **`exit`** : détecté avec `strncmp` **avant** le `fork`. Ce n'est pas un programme du `PATH` mais une commande interne au shell : si on la lançait dans un fils, elle ne terminerait que le fils, pas le shell.
 - Les deux cas sortent de la boucle avec `break` et passent par le même `write` qui affiche `FINAL_PROMPT` (`"\nBye bye...\n"`).
 
-<img width="772" height="271" alt="image" src="https://github.com/user-attachments/assets/0a1f1889-5624-4c50-9104-324b01107089" />
+<img width="772" height="271" alt="Exécution de la Q3 : sortie avec exit et avec Ctrl+D" src="https://github.com/user-attachments/assets/0a1f1889-5624-4c50-9104-324b01107089" />
