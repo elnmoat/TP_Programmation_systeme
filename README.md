@@ -52,3 +52,4 @@ Le shell se termine proprement avec la commande `exit` ou avec Ctrl+D, et affich
 - **`exit`** : détecté avec `strncmp` **avant** le `fork`. Ce n'est pas un programme du `PATH` mais une commande interne au shell : si on la lançait dans un fils, elle ne terminerait que le fils, pas le shell.
 - Les deux cas sortent de la boucle avec `break` et passent par le même `write` qui affiche `FINAL_PROMPT` (`"\nBye bye...\n"`).
 
+<img width="772" height="271" alt="image" src="https://github.com/user-attachments/assets/0a1f1889-5624-4c50-9104-324b01107089" />
