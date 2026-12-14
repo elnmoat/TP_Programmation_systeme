@@ -94,7 +94,8 @@ int main(void){
             duree_ms = (end.tv_sec - start.tv_sec) * 1000 //tv_sec donne les sec puis on convertis en ms
             + (end.tv_nsec - start.tv_nsec) / 1000000; //tv_nsec donne les ns puis on convertis en ms
 
-        } else {
+        } 
+        else {
 
             execvp(argv[0], argv); // le programme à chercher s'apelle argv[0], avec ses arguments dans argv
 

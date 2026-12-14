@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <time.h>
 
-#define PROMPT "\nBienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
+#define PROMPT "\n Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'. \n"
 #define PROMPT2 "enseash % "
 #define PROMPT_EXIT "enseash [exit:%d|%ldms] %% "// On utilise %ld car duree_ms est de type long
 #define PROMPT_SIGN "enseash [sign:%d|%ldms] %% "
@@ -16,6 +16,7 @@
 #define FINAL_PROMPT "\nBye bye...\n"
 #define MILLE 1000
 #define UN_MILLION 1000000
+
 int main(void){
     char buf[BUFSIZE];
     char prompt_buf[BUFSIZE];
