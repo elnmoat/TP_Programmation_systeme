@@ -1,3 +1,4 @@
+<img width="775" height="712" alt="Capture d&#39;écran 2026-12-14 115955" src="https://github.com/user-attachments/assets/460634ad-ba59-413d-8e70-cad7e6c125c1" />
 # TP de synthèse – Ensea in the Shell
 
 **Binôme :** Calisto Moulin – Moatsembellh El Nemrawi
@@ -176,3 +177,37 @@ Le découpage est fait à la main, en parcourant `buf` caractère par caractère
 
 <img width="767" height="391" alt="Capture d&#39;écran 2026-12-14 113616" src="https://github.com/user-attachments/assets/9720c8f2-c0d5-4a89-b22b-592315bc5e40" />
 
+---
+
+## Q7 – Redirections vers stdin et stdout avec `<` et `>` (`enseashq7.c`)
+
+Le shell gère maintenant les redirections :
+- `commande > fichier` : la sortie de la commande est écrite dans `fichier` au lieu de l'écran ;
+- `commande < fichier` : la commande lit `fichier` au lieu du clavier ;
+- les deux peuvent être combinées : `sort < filelist.txt > sorted.txt`.
+
+**Fonctionnement.** Les redirections sont préparées **dans le fils**, entre le `fork` et l'`execvp`. Si le shell les faisait lui-même, c'est sa propre sortie qui partirait dans le fichier, prompt compris.
+
+Le fils parcourt `argv` à la recherche de `>` ou `<` :
+
+1. **Ouverture du fichier** avec `open` :
+   - pour `>` : `open(fichier, O_WRONLY | O_CREAT | O_TRUNC, droits)`, c'est-à-dire en écriture seule, en créant le fichier s'il n'existe pas et en écrasant son contenu s'il existe ;
+   - pour `<` : `open(fichier, O_RDONLY)`, en lecture seule. Si le fichier n'existe pas, `perror` affiche l'erreur et le fils se termine avec `exit(EXIT_FAILURE)`.
+2. **Redirection** avec `dup2(fd, STDOUT_FILENO)` (pour `>`) ou `dup2(fd, STDIN_FILENO)` (pour `<`). Le descripteur 1 (sortie standard) ou 0 (entrée standard) désigne alors le fichier ouvert. La commande lancée ensuite écrit ou lit donc dans le fichier **sans le savoir** : elle utilise ses descripteurs 0 et 1 comme d'habitude.
+3. **Fermeture** de `fd` avec `close`, puisque le fichier reste accessible par le descripteur 0 ou 1.
+4. **Nettoyage de `argv`** : on retire `>` ou `<` et le nom du fichier, en décalant les arguments suivants. La commande ne reçoit que ses vrais arguments.
+
+Le message `Command not found` est écrit sur la sortie d'erreur (`STDERR_FILENO`, descripteur 2) : sinon, avec `commande_inconnue > fichier`, il serait écrit dans le fichier au lieu de s'afficher.
+
+**Tests réalisés :**
+
+| Commande | Résultat |
+|---|---|
+| `ls > filelist.txt` | rien ne s'affiche : la liste est écrite dans `filelist.txt` |
+| `wc -l < filelist.txt` | `19` : `wc` lit le fichier comme si c'était le clavier |
+| `sort < filelist.txt > sorted.txt` | les deux redirections dans la même commande |
+| `cat sorted.txt` | la liste triée |
+
+**Remarque :** `filelist.txt` apparaît dans sa propre liste. Le fils ouvre (et donc crée) le fichier **avant** de lancer `ls`, qui le voit alors dans le dossier. Bash se comporte de la même façon.
+
+<img width="775" height="712" alt="Capture d&#39;écran 2026-12-14 115955" src="https://github.com/user-attachments/assets/5e057990-107c-4c0d-a636-e47ad8adf800" />
