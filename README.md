@@ -141,3 +141,38 @@ Résultat obtenu : `enseash [exit:0|2006ms] %`. Les quelques millisecondes en pl
 
 
 <img width="742" height="346" alt="Capture d&#39;écran 2026-12-14 093615" src="https://github.com/user-attachments/assets/0fbd452c-e9f9-4d04-96fb-2852e0ea5a9e" />
+
+---
+
+## Q6 – Commandes avec arguments (`enseashq6.c`)
+
+Le shell accepte maintenant des commandes avec arguments, par exemple `hostname -i` ou `ls -l enseashq6`.
+
+**Découpage de la ligne.** La ligne tapée est découpée en mots séparés par des espaces, et rangée dans un tableau `argv` terminé par `NULL` :
+
+```
+"ls -l enseashq6"   →   argv = {"ls", "-l", "enseashq6", NULL}
+```
+
+Le découpage est fait à la main, en parcourant `buf` caractère par caractère :
+- on saute les espaces ;
+- au début de chaque mot, on range **son adresse** dans `argv[i]` : aucune copie, les pointeurs désignent directement des cases de `buf` ;
+- à la fin du mot, on remplace l'espace qui suit par `\0`, ce qui termine la chaîne de cet argument ;
+- la boucle s'arrête à la fin de la ligne, ou quand `argv` est plein (`MAX_ARGS - 1`, pour garder une case pour le `NULL` final).
+
+**Exécution avec `execvp`.** On remplace `execlp(buf, buf, NULL)` par `execvp(argv[0], argv)` :
+- le `v` signifie que les arguments sont passés dans un **tableau** terminé par `NULL` (au lieu d'une liste avec `execlp`) ;
+- le `p` signifie que `argv[0]` est cherché dans le `PATH` ;
+- le tableau `argv` devient l'`argv` reçu par le `main` du programme lancé.
+
+**Tests réalisés :**
+
+| Commande | Résultat |
+|---|---|
+| `hostname -i` | adresse IP, `[exit:0\|2ms]` |
+| `fortune -s` | citation courte, `[exit:0\|14ms]` |
+| `ls -l enseashq6` | détail du fichier (deux arguments), `[exit:0\|3ms]` |
+| `sleep 5` | `[exit:0\|5004ms]` : les arguments permettent maintenant de tester la mesure du temps sans script |
+
+<img width="767" height="391" alt="Capture d&#39;écran 2026-12-14 113616" src="https://github.com/user-attachments/assets/9720c8f2-c0d5-4a89-b22b-592315bc5e40" />
+
