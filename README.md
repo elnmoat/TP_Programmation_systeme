@@ -88,3 +88,32 @@ printf '#!/bin/sh\nkill -9 $$\n' > selfkill && chmod +x selfkill
 
 <img width="681" height="326" alt="Capture d&#39;écran 2026-12-14 085750" src="https://github.com/user-attachments/assets/2eb99d42-eba4-41b0-bd41-d069d83ce725" />
 
+---
+
+## Q5 – Temps d'exécution de la commande (`enseashq5.c`)
+
+Le prompt affiche aussi le temps d'exécution de la commande précédente : `enseash [exit:0|10ms] %` ou `enseash [sign:9|5ms] %`.
+
+- `clock_gettime(CLOCK_MONOTONIC, &start)` est appelé juste **avant** le `fork`, et `clock_gettime(CLOCK_MONOTONIC, &end)` juste **après** le `wait`. La mesure englobe donc la création du fils, l'exécution de la commande et sa terminaison.
+- `CLOCK_MONOTONIC` est une horloge qui ne recule jamais, même si l'heure du système change : c'est celle qu'il faut pour mesurer une durée.
+- Une `struct timespec` contient des secondes (`tv_sec`) et des nanosecondes (`tv_nsec`). La durée en millisecondes vaut :
+  `(end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000`
+- La durée est ajoutée au prompt avec `snprintf` (`%ld`, car c'est un `long`).
+
+**Tests réalisés :**
+
+| Commande | Prompt suivant |
+|---|---|
+| `date` | `enseash [exit:0\|4ms] %` |
+| `foo` (inconnue) | `enseash [exit:1\|51ms] %` |
+| `./selfkill` | `enseash [sign:9\|1ms] %` |
+| `./slow` (script qui fait `sleep 2`) | `enseash [exit:0\|2006ms] %` : la mesure correspond bien aux 2 secondes |
+
+`foo` prend plus de temps que `date` : comme la commande n'existe pas, `execlp` doit parcourir tous les dossiers du `PATH` avant d'échouer. Sous WSL, le `PATH` contient aussi des dossiers Windows, plus lents à parcourir.
+
+Le script de test `slow` se crée avec :
+```bash
+printf '#!/bin/sh\nsleep 2\n' > slow && chmod +x slow
+```
+
+<img width="742" height="346" alt="Capture d&#39;écran 2026-12-14 093615" src="https://github.com/user-attachments/assets/0fbd452c-e9f9-4d04-96fb-2852e0ea5a9e" />
