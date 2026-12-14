@@ -7,8 +7,8 @@
 
 #define PROMPT "\nBienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT2 "enseash % "
-#define PROMPT3 "Le processus fils a été tué par le code : %d\n"
-#define PROMPT4 "Le processus fils a été tué par le signal : %d\n"
+#define PROMPT_EXIT "enseash [exit:%d] % "
+#define PROMPT_SIGN "enseash [sign:%d] % "
 #define ERROR_MSG "Command not found\n"
 #define BUFSIZE 128
 #define EXIT_CMD "exit"
@@ -16,14 +16,28 @@
 
 int main(void){
     char buf[BUFSIZE];
+    char prompt_buf[BUFSIZE];
     pid_t pid;
-    int status;
+    pid_t w_pid = 0;
+    int status = 0;
 
     write(STDOUT_FILENO, PROMPT, strlen(PROMPT)); 
 
     while(1){
-        write(STDOUT_FILENO, PROMPT2, strlen(PROMPT2)); 
-        ssize_t n = read(STDIN_FILENO, buf, BUFSIZE-1); 
+        if(w_pid <= 0){ // aucune commande n'a encore été exécutée
+            write(STDOUT_FILENO, PROMPT2, strlen(PROMPT2)); 
+
+        } else if (WIFEXITED(status)) {// Cas code renvoyé
+            snprintf(prompt_buf, BUFSIZE, PROMPT_EXIT, WEXITSTATUS(status));//On remplace d dans PROMPT_EXIT par ce que renvoie WEXISTATUS(status) et on range le résultat dans prompt_buf
+            write(STDOUT_FILENO, prompt_buf, strlen(prompt_buf)); //On affiche le résultat dans la console
+
+        } else if (WIFSIGNALED(status)) {// Cas signal renvoyé
+
+            snprintf(prompt_buf, BUFSIZE, PROMPT_SIGN, WTERMSIG(status));
+            write(STDOUT_FILENO, prompt_buf, strlen(prompt_buf));
+        }
+
+        ssize_t n = read(STDIN_FILENO, buf, BUFSIZE-1); // lit la commande tapée sur l'entrée standard et renvoie le nombre d'octets lus
 
         if(n <= 0){ //si l'utilisateur tape Ctrl+D, on quitte le shell
             break;
@@ -38,20 +52,10 @@ int main(void){
         }
         pid = fork();
         
-        if(pid != 0){ // Si le processus est le parent
-            wait(&status); // Le père (le shell) attend l'entrée d'une commande
-            if (WIFEXITED(status)) { // le fils s'est terminé normalement ?
-            int code = WEXITSTATUS(status); // récupère le code de sortie du fils
-            snprintf(buf, BUFSIZE, PROMPT3, code); // Prends PROMPT3 et remplace %d par le code de sortie du fils et range dans buf
-            write(STDOUT_FILENO, buf, strlen(buf));// affiche le message buf
-            } 
-            else if (WIFSIGNALED(status)) { // le fils a été tué par un signal ?
-            int sig = WTERMSIG(status); // récupère le numéro du signal
-            snprintf(buf, BUFSIZE, PROMPT4, sig);// Prends PROMPT4 et remplace %d par le numéro du signal et range dans buf
-            write(STDOUT_FILENO, buf, strlen(buf));// affiche le message buf
-            }
-        } else { // Si le processus est l'enfant
-            execlp(buf, buf, (char *)NULL); // le programme à chercher s'apelle buf, son nom est aussi buf 
+        if(pid != 0){
+            w_pid = wait(&status);
+        } else {
+            execlp(buf, buf, (char *)NULL); // le programme à chercher s'apelle buf, son nom est aussi buf
             write(STDOUT_FILENO, ERROR_MSG, strlen(ERROR_MSG)); // si execlp échoue, on affiche un message d'erreur
             exit(EXIT_FAILURE); // on quitte le processus enfant en le tuant
         }
@@ -59,3 +63,4 @@ int main(void){
     write(STDOUT_FILENO, FINAL_PROMPT, strlen(FINAL_PROMPT)); //on affiche le prompt de fin
     return 0;
 }
+// Taper gcc -Wall -Wextra enseashq4.c -o enseashq4 && ./enseashq4 pour compiler et exécuter le code
