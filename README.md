@@ -117,6 +117,21 @@ Le prompt affiche aussi le temps d'exécution de la commande précédente : `ens
   `(end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000`
 - La durée est ajoutée au prompt avec `snprintf` (`%ld`, car c'est un `long`).
 
+**Test de la mesure du temps : le script `slow`**
+
+Pour vérifier que le temps affiché est juste, il faut une commande dont on **connaît la durée**. `sleep 2` conviendrait, mais notre shell ne gère pas encore les arguments (c'est la Q6) : il chercherait un programme nommé littéralement `sleep 2`. Nous avons donc écrit un script sans argument qui fait le `sleep 2` à notre place :
+
+```bash
+printf '#!/bin/sh\nsleep 2\n' > slow && chmod +x slow
+```
+
+- Le fichier `slow` contient `#!/bin/sh` puis `sleep 2` : il est exécuté par `/bin/sh`, qui sait passer l'argument `2` à la commande `sleep`.
+- Le processus reste endormi 2 secondes, puis se termine normalement : le prompt doit afficher environ `[exit:0|2000ms]`.
+
+Résultat obtenu : `enseash [exit:0|2006ms] %`. Les quelques millisecondes en plus correspondent au `fork`, à l'`exec` et au lancement de `/bin/sh`.
+
+À partir de la Q6, ce script ne sera plus nécessaire : on pourra taper directement `sleep 2` dans enseash.
+
 **Tests réalisés :**
 
 | Commande | Prompt suivant |
