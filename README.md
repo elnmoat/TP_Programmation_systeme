@@ -98,10 +98,6 @@ Autres méthodes possibles : lancer `yes` puis faire `kill -9 $(pgrep -x yes)` d
 | `foo` | `execlp` échoue, le fils fait `exit(EXIT_FAILURE)` | `enseash [exit:1] %` |
 | `./selfkill` (script qui s'envoie `kill -9`) | tué par le signal 9 (`SIGKILL`) | `enseash [sign:9] %` |
 
-Le script de test `selfkill` se crée avec :
-```bash
-printf '#!/bin/sh\nkill -9 $$\n' > selfkill && chmod +x selfkill
-```
 
 <img width="681" height="326" alt="Capture d&#39;écran 2026-12-14 085750" src="https://github.com/user-attachments/assets/2eb99d42-eba4-41b0-bd41-d069d83ce725" />
 
@@ -143,9 +139,5 @@ Résultat obtenu : `enseash [exit:0|2006ms] %`. Les quelques millisecondes en pl
 
 `foo` prend plus de temps que `date` : comme la commande n'existe pas, `execlp` doit parcourir tous les dossiers du `PATH` avant d'échouer. Sous WSL, le `PATH` contient aussi des dossiers Windows, plus lents à parcourir.
 
-Le script de test `slow` se crée avec :
-```bash
-printf '#!/bin/sh\nsleep 2\n' > slow && chmod +x slow
-```
 
 <img width="742" height="346" alt="Capture d&#39;écran 2026-12-14 093615" src="https://github.com/user-attachments/assets/0fbd452c-e9f9-4d04-96fb-2852e0ea5a9e" />
