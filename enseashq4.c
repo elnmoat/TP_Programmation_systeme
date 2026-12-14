@@ -7,8 +7,8 @@
 
 #define PROMPT "\nBienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT2 "enseash % "
-#define PROMPT_EXIT "enseash [exit:%d] % "
-#define PROMPT_SIGN "enseash [sign:%d] % "
+#define PROMPT_EXIT "enseash [exit:%d] %% "
+#define PROMPT_SIGN "enseash [sign:%d] %% "
 #define ERROR_MSG "Command not found\n"
 #define BUFSIZE 128
 #define EXIT_CMD "exit"
