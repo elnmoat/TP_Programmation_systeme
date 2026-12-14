@@ -1,4 +1,3 @@
-<img width="775" height="712" alt="Capture d&#39;écran 2026-12-14 115955" src="https://github.com/user-attachments/assets/460634ad-ba59-413d-8e70-cad7e6c125c1" />
 # TP de synthèse – Ensea in the Shell
 
 **Binôme :** Calisto Moulin – Moatsembellh El Nemrawi
@@ -13,6 +12,10 @@ Réalisation d'un micro-shell, `enseash`, qui lance des commandes et affiche des
 gcc -Wall -Wextra enseash.c -o enseash && ./enseash        # Q1
 gcc -Wall -Wextra enseashq2.c -o enseashq2 && ./enseashq2  # Q2
 gcc -Wall -Wextra enseashq3.c -o enseashq3 && ./enseashq3  # Q3
+gcc -Wall -Wextra enseashq4.c -o enseashq4 && ./enseashq4  # Q4
+gcc -Wall -Wextra enseashq5.c -o enseashq5 && ./enseashq5  # Q5
+gcc -Wall -Wextra enseashq6.c -o enseashq6 && ./enseashq6  # Q6
+gcc -Wall -Wextra enseashq7.c -o enseashq7 && ./enseashq7  # Q7
 ```
 
 ---
