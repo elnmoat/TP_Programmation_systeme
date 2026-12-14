@@ -73,6 +73,23 @@ Le prompt affiche comment s'est terminée la commande précédente : `enseash [e
 - `WIFSIGNALED(status)` est vrai si le fils a été tué par un signal ; `WTERMSIG(status)` donne alors le numéro du signal (`9` pour `SIGKILL`).
 - Au début de chaque tour de boucle, le prompt est construit avec `snprintf` à partir du `status` de la commande précédente, puis affiché avec `write`. Dans le format, `%%` produit le caractère `%`. Au tout premier tour, aucune commande n'a encore été lancée, et le prompt reste `enseash % `.
 
+**Test du signal : le script `selfkill`**
+
+Les commandes habituelles (`date`, `fortune`, `foo`…) se terminent toujours normalement, avec `exit` ou `return`. Elles ne testent donc que la branche `WIFEXITED`. Pour vérifier l'affichage `[sign:N]` (branche `WIFSIGNALED`), il faut un processus **tué par un signal**, et aucune commande standard ne fait ça toute seule. Nous avons donc écrit un petit script shell :
+
+```bash
+printf '#!/bin/sh\nkill -9 $$\n' > selfkill && chmod +x selfkill
+```
+
+- `printf` est ici la commande **bash** (pas la fonction C) : elle écrit le script dans le fichier `selfkill`. `chmod +x` le rend exécutable.
+- `#!/bin/sh` (*shebang*) indique au noyau d'exécuter le fichier avec l'interpréteur `/bin/sh`.
+- `$$` contient le PID du processus qui exécute le script : `kill -9 $$` lui envoie donc le signal 9, **SIGKILL**.
+- Comme `exec` remplace le code du fils **sans changer son PID**, le processus tué est bien le fils créé par notre `fork`. Notre `wait(&status)` récupère alors « tué par le signal 9 ».
+
+On le lance dans enseash avec `./selfkill`. Le `./` est nécessaire, car le dossier courant n'est pas dans le `PATH`.
+
+Autres méthodes possibles : lancer `yes` puis faire `kill -9 $(pgrep -x yes)` depuis un **second terminal**, ce qui donne le même résultat avec deux terminaux. Ctrl+C ne convient pas : il envoie SIGINT à tous les processus au premier plan, donc aussi à notre shell, qui serait tué en même temps.
+
 **Tests réalisés :**
 
 | Commande tapée | Comment le fils se termine | Prompt suivant |
